@@ -1,0 +1,90 @@
+// Quiz spil i Processing
+
+Question[] questions;
+int currentQuestion = 0;
+int score = 0;
+boolean showResult = false;
+
+void setup() {
+  size(600, 400);
+  textSize(20);
+
+  questions = new Question[2];
+
+  questions[0] = new Question(
+    "Hvad er Danmarks hovedstad?",
+    new String[]{"Aarhus", "København", "Odense", "Aalborg"},
+    1
+  );
+
+  questions[1] = new Question(
+    "Hvilket sprog bruger vi?",
+    new String[]{"JAVA", "HTML", "CSS", "Photoshop"},
+    0
+  );
+}
+
+void draw() {
+  background(30);
+
+  if (!showResult) {
+    displayQuestion();
+  } else {
+    displayResult();
+  }
+}
+
+void displayQuestion() {
+  fill(255);
+  Question q = questions[currentQuestion];
+
+  text(q.questionText, 50, 80);
+
+  for (int i = 0; i < q.options.length; i++) {
+    text((i+1) + ": " + q.options[i], 50, 140 + i * 40);
+  }
+
+  text("Tryk 1-4 for at svare", 50, 320);
+}
+
+void keyPressed() {
+  if (!showResult) {
+    int answer = key - '1';
+
+    if (answer >= 0 && answer < 4) {
+      if (questions[currentQuestion].checkAnswer(answer)) {
+        score++;
+      }
+
+      currentQuestion++;
+
+      if (currentQuestion >= questions.length) {
+        showResult = true;
+      }
+    }
+  }
+}
+
+void displayResult() {
+  fill(255);
+  text("Quiz færdig!", 50, 150);
+  text("Din score: " + score + "/" + questions.length, 50, 200);
+}
+
+
+// ----- CLASS -----
+class Question {
+  String questionText;
+  String[] options;
+  int correctAnswer;
+
+  Question(String q, String[] o, int c) {
+    questionText = q;
+    options = o;
+    correctAnswer = c;
+  }
+
+  boolean checkAnswer(int answer) {
+    return answer == correctAnswer;
+  }
+}
